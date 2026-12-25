@@ -1,3 +1,5 @@
+<img src="ui/public/logo.svg" width="72" alt="">
+
 # Shardwell
 
 **Backups that prove themselves.** Shardwell stores encrypted, deduplicated snapshots of local folders and can check and restore every one of them.
@@ -10,13 +12,16 @@
 - Restore of whole snapshots or single paths, without replacing existing files unless you ask
 - `verify` names the files that damage affects
 - Keep rules and a prune that can be killed at any point
-- .NET standard library only, no third-party packages in the program
+- A local web page for browsing snapshots, restoring and checking
+- No third-party .NET packages in the program
 
 ## Build
 
-You need the .NET 8 SDK on Windows.
+You need the .NET 8 SDK and Node.js 22 or newer on Windows. Build the page first, it becomes part of the program.
 
 ```
+npm --prefix ui ci
+npm --prefix ui run build
 dotnet publish src/Shardwell.Cli -c Release -o publish
 ```
 
@@ -31,9 +36,12 @@ publish\shardwell ls latest Projects
 publish\shardwell restore latest --path Projects/notes --to C:\Restored
 publish\shardwell verify
 publish\shardwell forget --keep-daily 7 --keep-weekly 4 --prune
+publish\shardwell ui
 ```
 
 The password comes from `--password-file`, then `SHARDWELL_PASSWORD`, then a prompt. `shardwell help` lists every option and exit code, and `--json` gives machine readable output.
+
+`ui` listens on 127.0.0.1 only and prints an address with a new random token for each run. Requests without the token, or from another host name or origin, are refused.
 
 Real output for 204 generated files, then the same folder after 14 bytes were inserted near the start of one 128 MiB file and another 128 MiB file was copied:
 
@@ -53,9 +61,13 @@ On that data the first backup took 4.0 s, a full `verify` 0.6 s and a full resto
 
 ```
 dotnet test -c Release
+npm --prefix ui run lint
+npm --prefix ui run e2e
 ```
 
-The suite takes about two minutes and uses only generated folders under the temp directory. It includes:
+The last command drives the published program in Microsoft Edge.
+
+The .NET suite takes about two minutes and uses only generated folders under the temp directory. It includes:
 
 - byte-exact round trips with empty, large (210 MiB), Unicode and 1,400 character paths
 - every single bit of a config, data pack, folder pack, index and snapshot flipped and detected
@@ -90,3 +102,4 @@ There is no password recovery.
 - Killed processes are tested, power loss is not.
 - The repository must be a local folder. Locking on network shares is untested.
 - The index is held in memory.
+- The web page cannot start backups, forget or prune. It shows a whole folder at once, so folders with many thousands of files are slow to draw.
