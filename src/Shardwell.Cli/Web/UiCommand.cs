@@ -46,7 +46,7 @@ internal static class UiCommand
         return ExitCodes.Success;
     }
 
-    private static WebApplication Build(Repository repository, JobRunner jobs, string pages, int port, string token)
+    internal static WebApplication Build(Repository repository, JobRunner jobs, string pages, int port, string token)
     {
         var builder = WebApplication.CreateEmptyBuilder(new WebApplicationOptions { ContentRootPath = AppContext.BaseDirectory });
         builder.WebHost.UseKestrelCore().ConfigureKestrel(options =>
