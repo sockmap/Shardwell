@@ -129,6 +129,7 @@ internal sealed class BackupRun(
 
     private TreeEntry StoreDirectory(DirectoryInfo directory, string name, string displayPath, string relativePath, TreeEntry? previous, int depth)
     {
+        directory.Refresh();
         directories++;
         var modified = directory.LastWriteTimeUtc;
         var attributes = directory.Attributes;
