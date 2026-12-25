@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vault: #0c0b09;
+  --color-plate: #15130f;
+  --color-recess: #211d16;
+  --color-line: #4a3f28;
+  --color-brass: #d0a850;
+  --color-gilt: #f0dca6;
+  --color-ink: #ece5d5;
+  --color-dim: #aca289;
+  --color-alarm: #ff8f73;
+  --font-plate: "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-vault);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-plate);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-gilt);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-brass);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gilt);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@utility engraved {
+  border-top: 1px solid var(--color-brass);
+  box-shadow:
+    inset 0 3px 0 var(--color-vault),
+    inset 0 4px 0 var(--color-line);
+}
