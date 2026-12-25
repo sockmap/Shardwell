@@ -44,8 +44,8 @@ internal sealed class Arguments
         var values = Values(option);
         return values switch
         {
-            [] => null,
-            [var single] => single,
+        [] => null,
+        [var single] => single,
             _ => throw new UsageException($"{option} can be given only once."),
         };
     }
