@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+node_modules/
+dist/
+TestResults/
+*.user
+.vs/
+.vscode/
+.idea/
+*.tsbuildinfo
+.env
+.env.*
+artifacts/
